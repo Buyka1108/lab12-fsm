@@ -200,4 +200,19 @@ class GumballMachineTest {
         assertEquals(3, m.getGumballs());
         assertTrue(m.hasCoin());
     }
+        // 17. Regression test for I3 violation
+    @Test
+    void regressionLastGumball() {
+        GumballMachine m = new GumballMachine(1);
+
+        assertTrue(m.insertCoin());
+        assertTrue(m.turnCrank());
+
+        assertEquals(SOLD_OUT, m.getState());
+        assertEquals(0, m.getGumballs());
+        assertEquals(1, m.getDispensed());
+
+        assertFalse(m.hasCoin(),
+                "Coin must be cleared after dispensing the last gumball");
+    }
 }
