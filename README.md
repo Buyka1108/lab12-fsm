@@ -137,3 +137,78 @@ Total time: 26.902 s
 алдаа байх боломжтой.
 
 
+## Хэсэг C. Mini Bounded Model Checker
+
+ExplorerTest.java файлд JUnit ашиглан гүн 0-5 хүртэлх
+бүх боломжит үйлдлийн дарааллыг шалгах checker бичсэн.
+
+### Шалгалтын нөхцөл
+
+- Үйлдлүүд: insertCoin, ejectCoin, turnCrank, refill(2)
+- Эхний бохьны тоо: 0, 1, 3
+- Хайлтын гүн: 0-5
+- Хайлтын арга: Iterative deepening
+
+### Дарааллын тоо
+
+| Гүн | Дарааллын тоо |
+|---|---:|
+| 0 | 3 |
+| 1 | 12 |
+| 2 | 48 |
+| 3 | 192 |
+| 4 | 768 |
+| 5 | 3072 |
+| Нийт | 4095 |
+
+### Checker-ийн үр дүн
+
+```text
+Checked: 4095
+Violations: 196
+First counterexample: Initial=1, Sequence=[insertCoin, turnCrank], Broken=[I3], State=SOLD_OUT, Gumballs=0, HasCoin=true
+
+Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
+BUILD FAILURE
+Total time: 8.791 s
+```
+
+- Нийт шалгасан дараалал: 4095
+- Зөрчилтэй дараалал: 196
+- Зөрчилгүй дараалал: 3899
+- Зөрчлийн хувь: 4.79%
+
+Бүтэн гаралт: [checker-bug.txt](results/checker-bug.txt)
+
+### Хамгийн богино сөрөг жишээ
+
+Эхний бохьны тоо: 1
+
+Үйлдлийн дараалал:
+
+1. insertCoin()
+2. turnCrank()
+
+| Үйлдэл | Төлөв | Gumballs | hasCoin |
+|---|---|---:|---|
+| new GumballMachine(1) | IDLE | 1 | false |
+| insertCoin() | READY | 1 | true |
+| turnCrank() | SOLD_OUT | 0 | true |
+
+Сүүлийн бохийг авсны дараа hasCoin талбар true хэвээр
+үлдсэн тул I3 инвариант зөрчигдсөн.
+
+### Хэсэг B-ийн тест яагаад алдааг илрүүлээгүй вэ?
+
+Хэсэг B-ийн readyTurnCrankToSoldOut тест нь машины
+төлөв, үлдсэн бохьны тоо, гаргасан бохьны тоог шалгасан
+боловч hasCoin талбарыг шалгаагүй.
+
+Иймээс бүх 16 тест амжилттай ажилласан ч I3 инвариантын
+зөрчил илрээгүй. Model checker нь бүх дарааллын төгсгөлд
+инвариантуудыг шалгаснаар уг алдааг илрүүлсэн.
+
+Хайлтын гүнийг 0-ээс 5 хүртэл өсгөж шалгасан тул
+олдсон эхний сөрөг жишээ хамгийн богино байна.
+
+
