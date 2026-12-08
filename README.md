@@ -2,9 +2,9 @@
 # Лаборатори №12
 ## Загварт суурилсан тест ба мини Model Checker
 
-**Хичээл:** Программ хангамжийн чанарын баталгаа ба тест
+**Хичээлийн нэр:** Программ хангамжийн чанарын баталгаа ба тест
 
-**Овог нэр:** Ж.Буянхишиг
+**Оюутны нэр:** Ж.Буянхишиг
 
 **Оюутны код:** B232270114
 
@@ -80,3 +80,60 @@ stateDiagram-v2
 Нийт 13 үндсэн шилжилт, 2 эхлэлийн шилжилттэй.
 
 refill(n <= 0) үед false буцааж, төлөв болон бохьны тоог өөрчлөхгүй.
+
+## Хэсэг B. Шилжилтийн 100% хамралттай тест
+
+| № | Эх төлөв | Event | Guard | Очих төлөв | Тестийн нэр |
+|---|---|---|---|---|---|
+| 1 | Эхлэл | new | n > 0 | IDLE | initialIdle |
+| 2 | Эхлэл | new | n == 0 | SOLD_OUT | initialSoldOut |
+| 3 | IDLE | insertCoin | - | READY | idleInsertCoin |
+| 4 | IDLE | ejectCoin | - | IDLE | idleEjectCoin |
+| 5 | IDLE | turnCrank | - | IDLE | idleTurnCrank |
+| 6 | IDLE | refill | n > 0 | IDLE | idleRefill |
+| 7 | READY | insertCoin | - | READY | readyInsertCoin |
+| 8 | READY | ejectCoin | - | IDLE | readyEjectCoin |
+| 9 | READY | turnCrank | gumballs > 1 | IDLE | readyTurnCrankToIdle |
+| 10 | READY | turnCrank | gumballs == 1 | SOLD_OUT | readyTurnCrankToSoldOut |
+| 11 | READY | refill | n > 0 | READY | readyRefill |
+| 12 | SOLD_OUT | insertCoin | - | SOLD_OUT | soldOutInsertCoin |
+| 13 | SOLD_OUT | ejectCoin | - | SOLD_OUT | soldOutEjectCoin |
+| 14 | SOLD_OUT | turnCrank | - | SOLD_OUT | soldOutTurnCrank |
+| 15 | SOLD_OUT | refill | n > 0 | IDLE | soldOutRefill |
+| 16 | Дурын төлөв | refill | n <= 0 | Өөрчлөлтгүй | invalidRefill |
+
+13 үндсэн шилжилт болон 2 эхлэлийн шилжилт бүрд тусдаа тест бичсэн.
+Мөн буруу утгатай refill үйлдлийг шалгах нэмэлт тест бичсэн.
+
+Шилжилтийн хамралт: 13/13 = 100%.
+
+
+### Тестийн үр дүн
+
+Тест ажиллуулсан команд:
+
+`mvn clean test`
+
+```text
+Tests run: 16, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+Total time: 26.902 s
+```
+
+- Нийт тест: 16
+- Амжилттай тест: 16
+- Амжилтгүй тест: 0
+- Шилжилтийн хамралт: 100%
+
+Тестийн бүтэн гаралт: [mvn-test-B.txt](results/mvn-test-B.txt)
+
+### Юуг баталсан, юуг баталж чадаагүй вэ?
+
+Шилжилтийн тестүүд нь төлөвийн машины бүх үндсэн
+шилжилт сонгосон тестийн нөхцөлд зөв ажиллаж байгааг
+баталсан. Гэвч бүх боломжит үйлдлийн дараалалд
+инвариантууд үргэлж биелж байгааг баталж чадахгүй.
+Бүх тест амжилттай болсон ч системд нуугдмал
+алдаа байх боломжтой.
+
+
